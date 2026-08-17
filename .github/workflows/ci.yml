@@ -36,7 +36,23 @@ jobs:
         run: mypy src/
 
       - name: Pytest with coverage
-        run: pytest --cov=src/india_football_funnel --cov-report=term-missing
+        run: pytest --cov=src/india_football_funnel --cov-report=term-missing --cov-report=xml
+
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./coverage.xml
+          flags: unittests
+          name: codecov-umbrella
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+      - name: Upload coverage XML artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml-py${{ matrix.python-version }}
+          path: coverage.xml
+          retention-days: 30
 
       - name: Terraform validate
         uses: hashicorp/setup-terraform@v3
