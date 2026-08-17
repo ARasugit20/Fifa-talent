@@ -51,7 +51,7 @@ Deployment evidence (Terraform plan, ETL logs, Glue schema, Athena results) is c
 
 | Check | Status |
 |-------|--------|
-| Test coverage | **91%** on `src/india_football_funnel` |
+| Test coverage | [![codecov](https://codecov.io/gh/ARasugit20/Fifa-talent/branch/main/graph/badge.svg)](https://codecov.io/gh/ARasugit20/Fifa-talent) |
 | Type safety | mypy strict, zero errors |
 | Lint | ruff |
 | Tests | 135 passing (unit + integration + terraform checks) |
